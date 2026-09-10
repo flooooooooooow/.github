@@ -1,0 +1,44 @@
+# Flow
+
+A statically typed, compiled systems language for programs that evolve through time.
+
+Flow 1.0 freezes a small production core around the self-hosted `flowc` compiler
+and a portable C backend. Algebraic effects, the dynamics and control DSLs,
+verification, the wider standard library and the alternate backends ship as
+Experimental surfaces until they are promoted.
+
+```bash
+brew tap flooooooooooow/flow && brew install flow
+```
+
+```flow
+function main() -> i32 {
+    println("Hello, Flow!")
+    return 0
+}
+```
+
+[Docs](https://flooooooooooow.github.io/flow/) ·
+[Getting started](https://github.com/flooooooooooow/flow/blob/main/docs/getting-started.md) ·
+[Galleries](https://flooooooooooow.github.io/flow/#demos/overview.md) ·
+[Discord](https://discord.gg/YK7VaHy24T)
+
+## Repositories
+
+| | |
+|---|---|
+| [flow](https://github.com/flooooooooooow/flow) | The language, the `flowc` compiler and the standard library. MIT. |
+| [flow-kernel](https://github.com/flooooooooooow/flow-kernel) | Flow systems integration on a Tiny Core Linux base, with cgroups, perf and eBPF underneath. |
+| [flow-idiomatics](https://github.com/flooooooooooow/flow-idiomatics) | What Flow looks like when the problem is hard enough that the language starts paying rent. |
+| [flow-skills](https://github.com/flooooooooooow/flow-skills) | References and command-line tools for working on Flow with an AI coding assistant. |
+| [flow-tmLanguage](https://github.com/flooooooooooow/flow-tmLanguage) | TextMate grammar, `source.flow`. Linguist-ready. |
+| [homebrew-flow](https://github.com/flooooooooooow/homebrew-flow) | The Homebrew tap. |
+
+## Written in Flow
+
+| | |
+|---|---|
+| [flow-scikit](https://github.com/godofecht/flow-scikit) | scikit-learn rebuilt in Flow. A 1.4 MB native binary with no Python runtime. |
+| [flowrat](https://github.com/godofecht/flowrat) | Rat navigation and hippocampal dynamics in real time. |
+| [doom-flow](https://github.com/godofecht/doom-flow) | The Doom engine, ported. |
+| [flow-euler](https://github.com/godofecht/flow-euler) | Project Euler used as a compiler test suite. |
