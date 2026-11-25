@@ -18,9 +18,11 @@ function main() -> i32 {
 }
 ```
 
-[Docs](https://flooooooooooow.github.io/flow/) ·
-[Getting started](https://github.com/flooooooooooow/flow/blob/main/docs/getting-started.md) ·
-[Galleries](https://flooooooooooow.github.io/flow/#demos/overview.md) ·
+[flow.quilio.dev](https://flow.quilio.dev) ·
+[Docs](https://flow.quilio.dev/docs/) ·
+[Getting started](https://flow.quilio.dev/docs/#getting-started.md) ·
+[Galleries](https://flow.quilio.dev/docs/#demos/overview.md) ·
+[Ecosystem](https://flow.quilio.dev/ecosystem/) ·
 [Discord](https://discord.gg/YK7VaHy24T)
 
 ## Repositories
@@ -31,8 +33,20 @@ function main() -> i32 {
 | [flow-kernel](https://github.com/flooooooooooow/flow-kernel) | Flow systems integration on a Tiny Core Linux base, with cgroups, perf and eBPF underneath. |
 | [flow-idiomatics](https://github.com/flooooooooooow/flow-idiomatics) | What Flow looks like when the problem is hard enough that the language starts paying rent. |
 | [flow-skills](https://github.com/flooooooooooow/flow-skills) | References and command-line tools for working on Flow with an AI coding assistant. |
+| [tree-sitter-flow](https://github.com/flooooooooooow/tree-sitter-flow) | Tree-sitter grammar for the Flow programming language. |
 | [flow-tmLanguage](https://github.com/flooooooooooow/flow-tmLanguage) | TextMate grammar, `source.flow`. Linguist-ready. |
 | [homebrew-flow](https://github.com/flooooooooooow/homebrew-flow) | The Homebrew tap. |
+
+## Libraries
+
+Four packages that build on each other, in this order. The repositories are private. Their documents are on the site.
+
+| | |
+|---|---|
+| [flow-physics](https://flow.quilio.dev/ecosystem/flow-physics/) | Rigid bodies, contacts, joints, soft bodies, shell deformation and frame analysis in Flow. |
+| [flow-vehicle-sim](https://flow.quilio.dev/ecosystem/flow-vehicle-sim/) | Vehicle dynamics, tires, powertrains, thermal models, aerodynamics and engine sound in Flow. |
+| [flow-game-engine](https://flow.quilio.dev/ecosystem/flow-game-engine/) | Roadframe: procedural world, renderer, sky, weather and effects in Flow. |
+| [flow-drive-ui](https://flow.quilio.dev/ecosystem/flow-drive-ui/) | HUD, telemetry panels, powertrain views and car presentation in Flow. |
 
 ## Written in Flow
 
