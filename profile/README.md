@@ -48,6 +48,44 @@ Four packages that build on each other, in this order. The repositories are priv
 | [flow-game-engine](https://flow.quilio.dev/ecosystem/flow-game-engine/) | Roadframe: procedural world, renderer, sky, weather and effects in Flow. |
 | [flow-drive-ui](https://flow.quilio.dev/ecosystem/flow-drive-ui/) | HUD, telemetry panels, powertrain views and car presentation in Flow. |
 
+## Dependencies
+
+An arrow points from a package to the package that builds on it. Edges between packages are the `[dependencies]` tables of each `flow.toml`. Every package is compiled by flow.
+
+```mermaid
+flowchart TD
+    flow["flow<br/>language, flowc, standard library"]
+    herbie["herbie<br/>automotive and powertrain engineering"]
+    physics["flow-physics<br/>rigid bodies, soft bodies, frames"]
+    vehicle["flow-vehicle-sim<br/>vehicle dynamics, tires, thermal"]
+    engine["flow-game-engine<br/>world, renderer, sky, weather"]
+    ui["flow-drive-ui<br/>HUD, telemetry, car presentation"]
+    eacp["flow-eacp<br/>windows, widgets, GPU, HTTP"]
+
+    flow --> herbie
+    flow --> eacp
+    herbie --> physics
+    herbie --> engine
+    herbie --> ui
+    physics --> vehicle
+    physics --> engine
+    physics --> ui
+    vehicle --> engine
+    vehicle --> ui
+    engine --> ui
+```
+
+| Layer | Package | Depends on |
+|---|---|---|
+| 0 | [flow](https://github.com/flooooooooooow/flow) | |
+| 1 | [herbie](https://github.com/flooooooooooow/herbie), [flow-eacp](https://github.com/flooooooooooow/flow-eacp) | flow |
+| 2 | [flow-physics](https://flow.quilio.dev/ecosystem/flow-physics/) | herbie |
+| 3 | [flow-vehicle-sim](https://flow.quilio.dev/ecosystem/flow-vehicle-sim/) | flow-physics |
+| 4 | [flow-game-engine](https://flow.quilio.dev/ecosystem/flow-game-engine/) | herbie, flow-physics, flow-vehicle-sim |
+| 5 | [flow-drive-ui](https://flow.quilio.dev/ecosystem/flow-drive-ui/) | herbie, flow-physics, flow-vehicle-sim, flow-game-engine |
+
+A change to the language reaches these packages in layer order.
+
 ## Written in Flow
 
 | | |
