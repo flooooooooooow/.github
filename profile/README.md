@@ -9,23 +9,33 @@ Flow is a general-purpose programming language.
 | I want to | Start here |
 | :--- | :--- |
 | Write my first program | [Quickstart][install] or [browser playground][play] |
+| Help without coding | [Try a browser check](https://flow.quilio.dev/help/#check) or [draft a suggestion with Freebuff](https://flow.quilio.dev/help/#freebuff) |
 | Find a library | [Search the ecosystem][directory] or [look up a function][map] |
 | Learn from working code | [Flow Idioms][idioms] and [example gallery][examples] |
 | Connect a coding agent | [Explore the MCP tools][agents] or use [Flow Skills][skills] |
 | Compare languages | [Comparison guide][compare] and [Flow vs Blood][blood] |
 | Contribute a change | [Contributor guide][contribute] and [open projects][join] |
 
-## Repositories
+## Repositories by domain
 
-[Flow][flow] contains the language, standard library and development tools. For compiler work, start in [the compiler directory][compiler]. The [standalone compiler][standalone] has its own build and tests.
+Select a domain to browse its projects. On GitHub, filter repositories by topic, for example [developer tools](https://github.com/orgs/flooooooooooow/repositories?q=topic%3Aflow-domain-developer-tools). Private libraries link to their published guides. For compiler changes in the Flow CLI, start in [the main compiler directory][compiler].
 
-| Area | Projects |
-| :--- | :--- |
-| Installation and editors | [Homebrew][brew] · [VS Code][vscode] · [Tree-sitter][tree] · [TextMate][textmate] |
-| Systems and interfaces | [Flow Kernel][kernel] · [EACP bindings][eacp] |
-| Audio | [Flow Audio][audio] · [DSP benchmarks][bench] |
-| Simulation | [Herbie][herbie] · [Flow Physics][physics] · [Vehicle Simulation][vehicle] |
-| Graphics and telemetry | [Roadframe][engine] · [Drive UI][ui] |
+<!-- domains -->
+
+| Domain | Repositories and library guides |
+|---|---|
+| [Audio and DSP](https://flow.quilio.dev/ecosystem/?domain=audio-and-dsp#projects) | [Flow Audio](https://flow.quilio.dev/audio/) |
+| [Developer tools](https://flow.quilio.dev/ecosystem/?domain=developer-tools#projects) | [Flow Skills](https://github.com/flooooooooooow/flow-skills) · [Homebrew](https://github.com/flooooooooooow/homebrew-flow) · [Organization Profile](https://github.com/flooooooooooow/.github) · [TextMate Grammar](https://github.com/flooooooooooow/flow-textmate) · [Tree-sitter Grammar](https://github.com/flooooooooooow/tree-sitter-flow) |
+| [Graphics and UI](https://flow.quilio.dev/ecosystem/?domain=graphics-and-ui#projects) | [Doom in Flow](https://github.com/godofecht/doom-flow) · [Drive UI](https://flow.quilio.dev/ecosystem/flow-drive-ui/) · [EACP Bindings](https://github.com/flooooooooooow/flow-eacp) · [Roadframe](https://flow.quilio.dev/ecosystem/flow-game-engine/) |
+| [Language](https://flow.quilio.dev/ecosystem/?domain=language#projects) | [Flow](https://github.com/flooooooooooow/flow) · [Flow Idioms](https://github.com/flooooooooooow/flow-idioms) · [Standalone Compiler](https://github.com/flooooooooooow/flow-compiler) |
+| [Machine learning](https://flow.quilio.dev/ecosystem/?domain=machine-learning#projects) | [Flow Scikit](https://github.com/godofecht/flow-scikit) · [FlowRat](https://github.com/godofecht/flowrat) |
+| [Mathematics](https://flow.quilio.dev/ecosystem/?domain=mathematics#projects) | [Flow Numerics](https://flow.quilio.dev/docs/#packages/flow-numerics.md) · [Project Euler](https://github.com/godofecht/flow-euler) |
+| [Simulation](https://flow.quilio.dev/ecosystem/?domain=simulation#projects) | [Flow Physics](https://flow.quilio.dev/ecosystem/flow-physics/) · [Herbie](https://github.com/flooooooooooow/herbie) · [Vehicle Simulation](https://flow.quilio.dev/ecosystem/flow-vehicle-sim/) |
+| [Systems](https://flow.quilio.dev/ecosystem/?domain=systems#projects) | [Flow Kernel](https://github.com/flooooooooooow/flow-kernel) |
+
+<!-- end domains -->
+
+[VS Code extension][vscode] · [DSP benchmarks][bench] · [Search GitHub repositories](https://github.com/orgs/flooooooooooow/repositories)
 
 ## Dependencies
 
@@ -54,10 +64,6 @@ flowchart TD
 
 [How the graph is built][graph] · [Package registry][registry] · [Release roadmap][roadmap]
 
-## Written in Flow
-
-Explore machine learning in [Flow Scikit][scikit], navigation in [FlowRat][rat] or the [Doom engine port][doom]. [Project Euler][euler] uses programming problems to test the compiler.
-
 [Website][home] · [Documentation][docs] · [Discord][discord] · [License][license]
 
 [home]: https://flow.quilio.dev/
@@ -77,28 +83,11 @@ Explore machine learning in [Flow Scikit][scikit], navigation in [FlowRat][rat] 
 [blood]: https://flow.quilio.dev/docs/vs-blood/
 [contribute]: https://flow.quilio.dev/docs/#project/README.md
 [join]: https://flow.quilio.dev/join/
-[flow]: https://github.com/flooooooooooow/flow
 [compiler]: https://github.com/flooooooooooow/flow/tree/main/compiler
-[standalone]: https://github.com/flooooooooooow/flow-compiler
-[brew]: https://github.com/flooooooooooow/homebrew-flow
 [vscode]: https://github.com/flooooooooooow/flow/tree/main/third_party/integrations/vscode/flow-language
-[tree]: https://github.com/flooooooooooow/tree-sitter-flow
-[textmate]: https://github.com/flooooooooooow/flow-textmate
-[kernel]: https://github.com/flooooooooooow/flow-kernel
-[eacp]: https://github.com/flooooooooooow/flow-eacp
-[audio]: https://flow.quilio.dev/audio/
 [bench]: https://flow.quilio.dev/benchmarks/
-[herbie]: https://github.com/flooooooooooow/herbie
-[physics]: https://flow.quilio.dev/ecosystem/flow-physics/
-[vehicle]: https://flow.quilio.dev/ecosystem/flow-vehicle-sim/
-[engine]: https://flow.quilio.dev/ecosystem/flow-game-engine/
-[ui]: https://flow.quilio.dev/ecosystem/flow-drive-ui/
 [graph]: https://github.com/flooooooooooow/.github/blob/main/README.md
 [registry]: https://github.com/flooooooooooow/flow/blob/main/tools/ecosystem/registry.txt
 [roadmap]: https://flow.quilio.dev/docs/#project/release-outlook.md
-[scikit]: https://github.com/godofecht/flow-scikit
-[rat]: https://github.com/godofecht/flowrat
-[doom]: https://github.com/godofecht/doom-flow
-[euler]: https://github.com/godofecht/flow-euler
 [discord]: https://discord.gg/YK7VaHy24T
 [license]: https://github.com/flooooooooooow/flow/blob/main/LICENSE
