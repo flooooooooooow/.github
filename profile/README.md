@@ -1,91 +1,104 @@
 # Flow
 
-Flow is a statically typed, compiled language for systems that evolve through time. The self-hosted compiler, [flowc](https://github.com/flooooooooooow/flow/tree/main/compiler/src), emits C and MLIR.
+Flow is a general-purpose programming language.
 
-[Install Flow](https://flow.quilio.dev/docs/#getting-started.md) · [Reference](https://flow.quilio.dev/docs/#language/README.md) · [Ecosystem](https://flow.quilio.dev/ecosystem/) · [Changelog](https://flow.quilio.dev/docs/#project/CHANGELOG.md)
+[Try Flow in your browser][play] · [Install Flow][install] · [Read the book][book] · [Language reference][reference] · [Changelog][changes]
 
-## Get started
+## Start a project
 
-Install with Homebrew on macOS or Linux.
+| I want to | Start here |
+| :--- | :--- |
+| Write my first program | [Quickstart][install] or [browser playground][play] |
+| Find a library | [Search the ecosystem][directory] or [look up a function][map] |
+| Learn from working code | [Flow Idioms][idioms] and [example gallery][examples] |
+| Connect a coding agent | [Explore the MCP tools][agents] or use [Flow Skills][skills] |
+| Compare languages | [Comparison guide][compare] and [Flow vs Blood][blood] |
+| Contribute a change | [Contributor guide][contribute] and [open projects][join] |
 
-~~~bash
-brew tap flooooooooooow/flow
-brew install flow
-flow version
-~~~
+## Repositories
 
-[Run a program in the browser](https://flow.quilio.dev/docs/playground/) or [work through the book](https://flow.quilio.dev/docs/#book/README.md). For an existing project, check the [release outlook](https://flow.quilio.dev/docs/#project/release-outlook.md) before upgrading.
+[Flow][flow] contains the language, standard library and development tools. For compiler work, start in [the compiler directory][compiler]. The [standalone compiler][standalone] has its own build and tests.
 
-## Language and tooling
-
-| Repository | Purpose |
-|---|---|
-| [flow](https://github.com/flooooooooooow/flow) | Language, compiler and standard library. See the [license](https://github.com/flooooooooooow/flow/blob/main/LICENSE). |
-| [flow-idiomatics](https://github.com/flooooooooooow/flow-idiomatics) | Worked programs for scoped effects, memory ownership and simulation. |
-| [herbie](https://github.com/flooooooooooow/herbie) | Automotive engineering and powertrain models for research. |
-| [flow-eacp](https://github.com/flooooooooooow/flow-eacp) | Flow bindings for eacp windows, widgets and graphics. |
-| [flow-kernel](https://github.com/flooooooooooow/flow-kernel) | Flow systems integration on a Tiny Core Linux base, with cgroups, perf and eBPF underneath. |
-| [flow-skills](https://github.com/flooooooooooow/flow-skills) | References and command-line tools for working on Flow with an AI coding assistant. |
-| [tree-sitter-flow](https://github.com/flooooooooooow/tree-sitter-flow) | Tree-sitter grammar for the Flow programming language. |
-| [flow-tmLanguage](https://github.com/flooooooooooow/flow-tmLanguage) | TextMate grammar, `source.flow`. Linguist-ready. |
-| [homebrew-flow](https://github.com/flooooooooooow/homebrew-flow) | The Homebrew tap. |
-
-## Libraries
-
-[Search the library map](https://flow.quilio.dev/docs/#ecosystem.md) for modules and functions. [Flow Audio](https://flow.quilio.dev/audio/) covers real-time signal processing. The simulation libraries below publish documentation separately from their private repositories.
-
-| | |
-|---|---|
-| [flow-physics](https://flow.quilio.dev/ecosystem/flow-physics/) | Rigid bodies, contacts, joints, soft bodies, shell deformation and frame analysis in Flow. |
-| [flow-vehicle-sim](https://flow.quilio.dev/ecosystem/flow-vehicle-sim/) | Vehicle dynamics, tires, powertrains, thermal models, aerodynamics and engine sound in Flow. |
-| [flow-game-engine](https://flow.quilio.dev/ecosystem/flow-game-engine/) | Roadframe: procedural world, renderer, sky, weather and effects in Flow. |
-| [flow-drive-ui](https://flow.quilio.dev/ecosystem/flow-drive-ui/) | HUD, telemetry panels, powertrain views and car presentation in Flow. |
+| Area | Projects |
+| :--- | :--- |
+| Installation and editors | [Homebrew][brew] · [VS Code][vscode] · [Tree-sitter][tree] · [TextMate][textmate] |
+| Systems and interfaces | [Flow Kernel][kernel] · [EACP bindings][eacp] |
+| Audio | [Flow Audio][audio] · [DSP benchmarks][bench] |
+| Simulation | [Herbie][herbie] · [Flow Physics][physics] · [Vehicle Simulation][vehicle] |
+| Graphics and telemetry | [Roadframe][engine] · [Drive UI][ui] |
 
 ## Dependencies
 
-An arrow points from a package to the package that builds on it. Edges between packages are the `[dependencies]` tables of each `flow.toml`. Every package is compiled by flow.
+Each arrow runs from a library to a package that imports it. The simulation stack below includes direct dependencies declared in each package's `flow.toml`.
 
+<!-- dependencies -->
 ```mermaid
 flowchart TD
-    flow["flow<br/>language, flowc, standard library"]
-    herbie["herbie<br/>automotive and powertrain engineering"]
-    physics["flow-physics<br/>rigid bodies, soft bodies, frames"]
-    vehicle["flow-vehicle-sim<br/>vehicle dynamics, tires, thermal"]
-    engine["flow-game-engine<br/>world, renderer, sky, weather"]
-    ui["flow-drive-ui<br/>HUD, telemetry, car presentation"]
-    eacp["flow-eacp<br/>windows, widgets, GPU, HTTP"]
-
-    flow --> herbie
-    flow --> eacp
-    herbie --> physics
-    herbie --> engine
-    herbie --> ui
-    physics --> vehicle
-    physics --> engine
-    physics --> ui
-    vehicle --> engine
-    vehicle --> ui
-    engine --> ui
+    herbie["Herbie"]
+    flow-physics["Flow Physics"]
+    herbie --> flow-physics
+    flow-vehicle-sim["Vehicle Simulation"]
+    herbie --> flow-vehicle-sim
+    flow-physics --> flow-vehicle-sim
+    flow-game-engine["Roadframe"]
+    herbie --> flow-game-engine
+    flow-physics --> flow-game-engine
+    flow-vehicle-sim --> flow-game-engine
+    flow-drive-ui["Drive UI"]
+    herbie --> flow-drive-ui
+    flow-physics --> flow-drive-ui
+    flow-vehicle-sim --> flow-drive-ui
+    flow-game-engine --> flow-drive-ui
 ```
+<!-- end dependencies -->
 
-| Layer | Package | Depends on |
-|---|---|---|
-| 0 | [flow](https://github.com/flooooooooooow/flow) | |
-| 1 | [herbie](https://github.com/flooooooooooow/herbie), [flow-eacp](https://github.com/flooooooooooow/flow-eacp) | flow |
-| 2 | [flow-physics](https://flow.quilio.dev/ecosystem/flow-physics/) | herbie |
-| 3 | [flow-vehicle-sim](https://flow.quilio.dev/ecosystem/flow-vehicle-sim/) | flow-physics |
-| 4 | [flow-game-engine](https://flow.quilio.dev/ecosystem/flow-game-engine/) | herbie, flow-physics, flow-vehicle-sim |
-| 5 | [flow-drive-ui](https://flow.quilio.dev/ecosystem/flow-drive-ui/) | herbie, flow-physics, flow-vehicle-sim, flow-game-engine |
-
-A change to the language reaches these packages in layer order.
+[How the graph is built][graph] · [Package registry][registry] · [Release roadmap][roadmap]
 
 ## Written in Flow
 
-| | |
-|---|---|
-| [flow-scikit](https://github.com/godofecht/flow-scikit) | Machine learning algorithms in Flow with a scikit-learn interface. |
-| [flowrat](https://github.com/godofecht/flowrat) | Rat navigation and hippocampal dynamics in real time. |
-| [doom-flow](https://github.com/godofecht/doom-flow) | The Doom engine, ported. |
-| [flow-euler](https://github.com/godofecht/flow-euler) | Project Euler used as a compiler test suite. |
+Explore machine learning in [Flow Scikit][scikit], navigation in [FlowRat][rat] or the [Doom engine port][doom]. [Project Euler][euler] uses programming problems to test the compiler.
 
-[Contributor guide](https://flow.quilio.dev/docs/#project/README.md) · [Discord](https://discord.gg/YK7VaHy24T)
+[Website][home] · [Documentation][docs] · [Discord][discord] · [License][license]
+
+[home]: https://flow.quilio.dev/
+[docs]: https://flow.quilio.dev/docs/
+[play]: https://flow.quilio.dev/docs/playground/
+[install]: https://flow.quilio.dev/quickstart/
+[book]: https://flow.quilio.dev/docs/#book/README.md
+[reference]: https://flow.quilio.dev/docs/#language/README.md
+[changes]: https://flow.quilio.dev/docs/#project/CHANGELOG.md
+[directory]: https://flow.quilio.dev/ecosystem/
+[map]: https://flow.quilio.dev/docs/#ecosystem.md
+[idioms]: https://github.com/flooooooooooow/flow-idioms
+[examples]: https://flow.quilio.dev/docs/#demos/overview.md
+[agents]: https://flow.quilio.dev/agents/
+[skills]: https://github.com/flooooooooooow/flow-skills
+[compare]: https://flow.quilio.dev/docs/#comparison.md
+[blood]: https://flow.quilio.dev/docs/vs-blood/
+[contribute]: https://flow.quilio.dev/docs/#project/README.md
+[join]: https://flow.quilio.dev/join/
+[flow]: https://github.com/flooooooooooow/flow
+[compiler]: https://github.com/flooooooooooow/flow/tree/main/compiler
+[standalone]: https://github.com/flooooooooooow/flow-compiler
+[brew]: https://github.com/flooooooooooow/homebrew-flow
+[vscode]: https://github.com/flooooooooooow/flow/tree/main/third_party/integrations/vscode/flow-language
+[tree]: https://github.com/flooooooooooow/tree-sitter-flow
+[textmate]: https://github.com/flooooooooooow/flow-textmate
+[kernel]: https://github.com/flooooooooooow/flow-kernel
+[eacp]: https://github.com/flooooooooooow/flow-eacp
+[audio]: https://flow.quilio.dev/audio/
+[bench]: https://flow.quilio.dev/benchmarks/
+[herbie]: https://github.com/flooooooooooow/herbie
+[physics]: https://flow.quilio.dev/ecosystem/flow-physics/
+[vehicle]: https://flow.quilio.dev/ecosystem/flow-vehicle-sim/
+[engine]: https://flow.quilio.dev/ecosystem/flow-game-engine/
+[ui]: https://flow.quilio.dev/ecosystem/flow-drive-ui/
+[graph]: https://github.com/flooooooooooow/.github/blob/main/README.md
+[registry]: https://github.com/flooooooooooow/flow/blob/main/tools/ecosystem/registry.txt
+[roadmap]: https://flow.quilio.dev/docs/#project/release-outlook.md
+[scikit]: https://github.com/godofecht/flow-scikit
+[rat]: https://github.com/godofecht/flowrat
+[doom]: https://github.com/godofecht/doom-flow
+[euler]: https://github.com/godofecht/flow-euler
+[discord]: https://discord.gg/YK7VaHy24T
+[license]: https://github.com/flooooooooooow/flow/blob/main/LICENSE

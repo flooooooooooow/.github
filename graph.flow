@@ -1,0 +1,50 @@
+# Run from the Flow checkout with the path to ecosystem layers and the profile.
+import "tools/flow_cli/sys.flow"
+import std.process { proc_argc, proc_argv }
+
+function label(id: string) -> string {
+    if s_eq(id, "herbie") { return "Herbie" }
+    if s_eq(id, "flow-physics") { return "Flow Physics" }
+    if s_eq(id, "flow-vehicle-sim") { return "Vehicle Simulation" }
+    if s_eq(id, "flow-game-engine") { return "Roadframe" }
+    if s_eq(id, "flow-drive-ui") { return "Drive UI" }
+    return ""
+}
+
+function main() -> i32 {
+    if proc_argc() != 4 { return 2 }
+    let rows = s_lines(read_text(proc_argv(1)))
+    let path = proc_argv(2)
+    let page = read_text(path)
+    let start = "<!-- dependencies -->"
+    let a = s_find(page, start, 0)
+    let b = s_find(page, "<!-- end dependencies -->", 0)
+    if a < 0 or b <= a { return 3 }
+    let seen = sl_new()
+    let mut graph: string = "\n```mermaid\nflowchart TD\n"
+    for i in 0 to sl_len(rows) {
+        let fields = s_split(s_strip_all_space(sl_get(rows, i)), 124)
+        if sl_len(fields) != 5 { continue }
+        let id = sl_get(fields, 2)
+        if s_eq(label(id), "") { continue }
+        if sl_has(seen, id) { return 4 }
+        graph = graph + "    " + id + "[\""+ label(id) + "\"]\n"
+        let deps = s_split(sl_get(fields, 3), 44)
+        for j in 0 to sl_len(deps) {
+            let dep = sl_get(deps, j)
+            if s_eq(dep, "flow") { continue }
+            if not sl_has(seen, dep) { errln("Unknown or out of order: " + dep) return 5 }
+            graph = graph + "    " + dep + " --> " + id + "\n"
+        }
+        sl_push(seen, id)
+    }
+    if sl_len(seen) != 5 { errln("Incomplete simulation stack") return 6 }
+    let result = s_slice(page, 0, a + s_len(start)) + graph + "```\n" + s_slice(page, b, s_len(page))
+    if s_eq(proc_argv(3), "--check") {
+        if not s_eq(page, result) { errln("Dependency diagram is stale") return 1 }
+        return 0
+    }
+    if not s_eq(proc_argv(3), "--write") { return 2 }
+    if not write_text(path, result) { return 7 }
+    return 0
+}
